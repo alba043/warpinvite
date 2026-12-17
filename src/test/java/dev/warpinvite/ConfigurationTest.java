@@ -6,8 +6,10 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Objects;
+import java.util.UUID;
 
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
+import net.kyori.adventure.text.serializer.gson.GsonComponentSerializer;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -52,6 +54,15 @@ class ConfigurationTest {
         var messages = defaults().current().messages();
         var component = messages.render("sent", Placeholder.unparsed("player", "<red>Alice</red>"));
         assertEquals("Request sent to <red>Alice</red>.", PlainTextComponentSerializer.plainText().serialize(component));
+    }
+
+    @Test
+    void replyButtonsCarryTheirIndividualRequestCommand() throws Exception {
+        var id = UUID.randomUUID();
+        var actions = defaults().current().messages().requestActions(id);
+        var serialized = GsonComponentSerializer.gson().serialize(actions);
+        assertTrue(serialized.contains("/warpinvite:tpaccept #" + id));
+        assertTrue(serialized.contains("/warpinvite:tpdeny #" + id));
     }
 
     private Configuration defaults() throws Exception {

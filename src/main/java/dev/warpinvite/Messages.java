@@ -4,8 +4,10 @@ import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.JoinConfiguration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.ParsingException;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
@@ -86,7 +88,19 @@ final class Messages {
     }
 
     Component message(String key, TagResolver... placeholders) {
-        return Component.empty().append(prefix).append(render(key, placeholders));
+        return Component.join(JoinConfiguration.noSeparators(), prefix, render(key, placeholders));
+    }
+
+    Component requestActions(UUID requestId) {
+        return message("request-actions",
+                Placeholder.component("accept", requestButton("accept", requestId)),
+                Placeholder.component("deny", requestButton("deny", requestId)));
+    }
+
+    private Component requestButton(String action, UUID requestId) {
+        // MiniMessage uses the server's click event implementation on both Adventure 4 and 5.
+        var template = "<click:run_command:'/warpinvite:tp" + action + " #" + requestId + "'><label></click>";
+        return MINI.deserialize(template, Placeholder.component("label", render(action + "-button")));
     }
 
     List<Component> lore(String key, TagResolver... placeholders) {

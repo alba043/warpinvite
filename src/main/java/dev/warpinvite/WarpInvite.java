@@ -13,7 +13,6 @@ import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.Bukkit;
@@ -255,10 +254,7 @@ public final class WarpInvite extends JavaPlugin implements Listener {
         lastSend.put(request.sender(), now);
         tell(sender, "sent", playerName(target.getName()));
         tell(target, direction == Requests.Direction.TPA ? "incoming-tpa" : "incoming-tpahere", playerName(sender.getName()));
-        var messages = messages();
-        var accept = messages.render("accept-button").clickEvent(ClickEvent.runCommand("/warpinvite:tpaccept #" + request.id()));
-        var deny = messages.render("deny-button").clickEvent(ClickEvent.runCommand("/warpinvite:tpdeny #" + request.id()));
-        tell(target, "request-actions", Placeholder.component("accept", accept), Placeholder.component("deny", deny));
+        target.sendMessage(messages().requestActions(request.id()));
     }
 
     private List<Requests.Request> incoming(Player player, String name, long now) {
