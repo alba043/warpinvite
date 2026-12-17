@@ -1,0 +1,28 @@
+name: WarpInvite
+version: '${version}'
+main: dev.warpinvite.WarpInvite
+api-version: '1.21.11'
+description: Player-to-player teleport requests
+commands:
+  tpa:
+    description: Ask to teleport to a player
+  tpahere:
+    description: Ask a player to teleport to you
+  tpaccept:
+    description: Accept an incoming teleport request
+  tpdeny:
+    description: Deny an incoming teleport request
+  tpacancel:
+    description: Cancel your outgoing teleport request or warmup
+  tpatoggle:
+    description: Toggle incoming teleport requests
+  warpinvite:
+    description: WarpInvite help, version and reload
+    aliases: [wi]
+permissions:
+  warpinvite.use:
+    description: Send, receive, answer, cancel and toggle teleport requests
+    default: true
+  warpinvite.admin.reload:
+    description: Reload WarpInvite settings and messages
+    default: op

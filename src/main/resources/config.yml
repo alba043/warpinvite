@@ -1,0 +1,36 @@
+requests:
+  # Seconds before a pending request expires. 0 disables expiry.
+  expiry-seconds: 45
+  # Seconds between successful sends by the same player. 0 disables the cooldown.
+  send-cooldown-seconds: 5
+  # Maximum pending requests per recipient. 0 removes the incoming cap.
+  incoming-limit: 5
+
+warmup:
+  # Seconds between acceptance and teleport. 0 teleports immediately.
+  seconds: 5
+  # Maximum radial X/Z displacement from the start, in blocks. 0 allows no displacement.
+  horizontal-tolerance: 0.05
+  # Cancel when the moving player takes uncancelled, positive final damage.
+  cancel-on-damage: false
+
+teleport:
+  allow-cross-world: true
+  # Exact Bukkit world names, matched case-insensitively. Applies to both participants.
+  blocked-worlds: []
+  # Requires standing room, dry space, solid footing and a destination inside the world border.
+  safety-checks: true
+
+gui:
+  enabled: true
+  # Chest rows, 1–6. Slots are zero-based and must fit within rows * 9.
+  # The two Send slots can share a slot since they appear in different menus.
+  rows: 3
+  tpa-send-slot: 11
+  tpahere-send-slot: 10
+  head-slot: 13
+  cancel-slot: 15
+  # Materials must be item types. Use PLAYER_HEAD to show the target's skin.
+  send-material: GREEN_STAINED_GLASS_PANE
+  head-material: PLAYER_HEAD
+  cancel-material: RED_STAINED_GLASS_PANE
