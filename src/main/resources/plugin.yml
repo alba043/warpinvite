@@ -2,6 +2,7 @@ name: WarpInvite
 version: '${version}'
 main: dev.warpinvite.WarpInvite
 api-version: '1.21.5'
+folia-supported: true
 description: Player-to-player teleport requests
 commands:
   tpa:

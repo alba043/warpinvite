@@ -1,6 +1,6 @@
 # WarpInvite
 
-Teleport requests for Paper, built for **1.21.5 through 26.4**. Players get a send/cancel menu and clickable replies in chat. After someone accepts, only the player being moved sees the five-second countdown.
+Teleport requests for **Paper, Purpur, and Folia**. The JAR targets **Minecraft 1.21.5 through 26.4** on versions each server project publishes. Players get a send/cancel menu and clickable replies in chat. After someone accepts, only the player being moved sees the five-second countdown.
 
 ## Install
 
@@ -59,3 +59,5 @@ Restart and try the bare commands. If one still goes to the old plugin, try its 
 4. Try an unsafe spot, a blocked world, and a teleport blocked by another plugin. Try a bad config edit during a countdown, then fix it and reload again. The bad edit should leave the countdown running and the successful reload should cancel it.
 
 Test both directions with your combat-tag plugin before using WarpInvite on PvP. WarpInvite doesn’t inherit combat-tag rules from Skript or EssentialsX.
+
+On Folia, repeat the test with the players far enough apart to tick in separate regions. Start with the players in different worlds and test both directions. Then have a player change worlds during a countdown and check that it cancels. Folia doesn’t fire `PlayerTeleportEvent` for most teleports, so protection plugins that rely on that event may behave differently there. [Folia teleport event discussion](https://github.com/PaperMC/Folia/issues/490)
