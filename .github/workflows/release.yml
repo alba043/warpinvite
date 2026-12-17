@@ -1,0 +1,61 @@
+name: Release WarpInvite
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/release.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: warpinvite-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Build and test
+        run: ./gradlew --no-daemon build
+
+      - name: Publish the JAR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          shopt -s nullglob
+          jars=(build/libs/WarpInvite-*.jar)
+          if [[ ${#jars[@]} -ne 1 ]]; then
+            echo "Expected exactly one WarpInvite JAR."
+            exit 1
+          fi
+
+          name=${jars[0]##*/}
+          version=${name#WarpInvite-}
+          tag="v${version%.jar}"
+
+          if gh release view "$tag" > /dev/null 2>&1; then
+            echo "Release $tag already exists."
+            exit 0
+          fi
+
+          gh release create "$tag" "${jars[0]}" \
+            --target "$GITHUB_SHA" \
+            --title "WarpInvite $tag" \
+            --notes "Teleport requests for Paper, Purpur, and Folia. Targets Minecraft 1.21.5 through 26.4 where server builds are available. See the README for Java requirements and Folia's teleport-event caveat."
